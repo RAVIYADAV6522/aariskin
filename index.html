@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dr. Anita Vijay — Dermatologist & Skin Specialist, Jaipur</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,450;0,9..144,600;1,9..144,450&family=Sora:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ivory:#FAF6F0;
+    --porcelain:#F1DCCF;
+    --sage:#2E3B30;
+    --sage-light:#5B6E5C;
+    --ink:#221F1C;
+    --gold:#B8893F;
+    --line:rgba(34,31,28,0.12);
+    --max:1180px;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--ivory);
+    color:var(--ink);
+    font-family:'Sora',sans-serif;
+    font-weight:400;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3,.display{
+    font-family:'Fraunces',serif;
+    font-weight:450;
+    letter-spacing:-0.01em;
+    color:var(--sage);
+  }
+  a{color:inherit;text-decoration:none;}
+  img{max-width:100%;display:block;}
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 32px;}
+  @media(max-width:640px){.wrap{padding:0 20px;}}
+
+  /* reduced motion */
+  @media (prefers-reduced-motion: reduce){
+    *{animation:none !important;transition:none !important;}
+  }
+
+  /* ---------- NAV ---------- */
+  header{
+    position:sticky;top:0;z-index:50;
+    background:rgba(250,246,240,0.92);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line);
+  }
+  nav{
+    display:flex;align-items:center;justify-content:space-between;
+    padding:18px 0;
+  }
+  .brand{font-family:'Fraunces',serif;font-size:1.25rem;color:var(--sage);}
+  .brand span{color:var(--gold);}
+  .navlinks{display:flex;gap:36px;font-size:0.92rem;letter-spacing:0.02em;}
+  .navlinks a{opacity:0.8;transition:opacity .2s;}
+  .navlinks a:hover{opacity:1;}
+  .nav-cta{
+    background:var(--sage);color:var(--ivory);
+    padding:10px 22px;border-radius:2px;
+    font-size:0.85rem;letter-spacing:0.03em;
+  }
+  .mobile-toggle{display:none;}
+  @media(max-width:860px){
+    .navlinks{display:none;}
+    .mobile-toggle{display:block;font-size:1.5rem;background:none;border:none;color:var(--sage);}
+  }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    position:relative;
+    padding:96px 0 80px;
+    overflow:hidden;
+  }
+  .hero-grid{
+    display:grid;grid-template-columns:1.1fr 0.9fr;gap:64px;align-items:center;
+  }
+  @media(max-width:900px){.hero-grid{grid-template-columns:1fr;gap:48px;}}
+  .eyebrow{
+    font-size:0.78rem;letter-spacing:0.16em;text-transform:uppercase;
+    color:var(--gold);font-weight:600;margin-bottom:18px;
+    display:flex;align-items:center;gap:10px;
+  }
+  .eyebrow::before{content:'';width:28px;height:1px;background:var(--gold);}
+  .hero h1{
+    font-size:clamp(2.4rem,5vw,4rem);
+    line-height:1.05;
+    margin-bottom:24px;
+  }
+  .hero h1 em{font-style:italic;color:var(--gold);}
+  .hero p.lead{
+    font-size:1.08rem;color:var(--sage-light);max-width:480px;margin-bottom:34px;
+  }
+  .hero-actions{display:flex;gap:16px;flex-wrap:wrap;margin-bottom:36px;}
+  .btn-primary{
+    background:var(--sage);color:var(--ivory);
+    padding:15px 30px;font-size:0.92rem;letter-spacing:0.02em;
+    border-radius:2px;display:inline-block;
+    transition:background .2s;
+  }
+  .btn-primary:hover{background:#1c2620;}
+  .btn-secondary{
+    border:1px solid var(--sage);color:var(--sage);
+    padding:14px 28px;font-size:0.92rem;letter-spacing:0.02em;
+    border-radius:2px;display:inline-block;
+  }
+  .hero-stats{display:flex;gap:40px;}
+  .stat-num{font-family:'Fraunces',serif;font-size:1.8rem;color:var(--sage);}
+  .stat-label{font-size:0.78rem;color:var(--sage-light);letter-spacing:0.02em;}
+
+  /* signature graphic: dermal layers */
+  .layers-wrap{position:relative;display:flex;align-items:center;justify-content:center;}
+  .layers-svg{width:100%;max-width:420px;}
+  .layer-tag{
+    position:absolute;font-size:0.72rem;letter-spacing:0.08em;text-transform:uppercase;
+    color:var(--sage-light);background:var(--ivory);padding:2px 8px;
+  }
+
+  /* ---------- MARQUEE STRIP ---------- */
+  .strip{
+    border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+    background:var(--porcelain);
+    padding:18px 0;overflow:hidden;
+  }
+  .strip-track{
+    display:flex;gap:60px;white-space:nowrap;
+    font-family:'Fraunces',serif;font-style:italic;
+    font-size:1.05rem;color:var(--sage);
+    animation:scroll 28s linear infinite;
+    width:max-content;
+  }
+  @keyframes scroll{from{transform:translateX(0);}to{transform:translateX(-50%);}}
+  .strip-track span{opacity:0.55;}
+
+  /* ---------- ABOUT ---------- */
+  .section{padding:96px 0;}
+  .section-head{max-width:620px;margin-bottom:56px;}
+  .section-head h2{font-size:clamp(1.8rem,3.4vw,2.6rem);}
+  .section-head p{color:var(--sage-light);margin-top:14px;font-size:1.02rem;}
+
+  .about-grid{
+    display:grid;grid-template-columns:0.85fr 1.15fr;gap:64px;align-items:start;
+  }
+  @media(max-width:900px){.about-grid{grid-template-columns:1fr;}}
+  .about-card{
+    background:var(--sage);color:var(--ivory);padding:40px;border-radius:2px;
+  }
+  .about-card .rating{font-family:'Fraunces',serif;font-size:3rem;line-height:1;}
+  .about-card .stars{color:var(--gold);letter-spacing:2px;margin:10px 0;}
+  .about-card .sub{font-size:0.85rem;opacity:0.75;}
+  .badges{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px;}
+  .badge{
+    border:1px solid rgba(250,246,240,0.3);padding:6px 14px;font-size:0.76rem;
+    letter-spacing:0.03em;border-radius:20px;
+  }
+  .about-text p{margin-bottom:18px;color:var(--ink);}
+  .about-text p:first-child{font-family:'Fraunces',serif;font-size:1.3rem;color:var(--sage);line-height:1.45;}
+
+  /* ---------- SERVICES ---------- */
+  .services-grid{
+    display:grid;grid-template-columns:repeat(3,1fr);gap:1px;
+    background:var(--line);border:1px solid var(--line);
+  }
+  @media(max-width:760px){.services-grid{grid-template-columns:1fr 1fr;}}
+  @media(max-width:480px){.services-grid{grid-template-columns:1fr;}}
+  .service-card{
+    background:var(--ivory);padding:36px 30px;transition:background .2s;
+  }
+  .service-card:hover{background:var(--porcelain);}
+  .service-num{font-family:'Fraunces',serif;font-style:italic;color:var(--gold);font-size:0.95rem;}
+  .service-card h3{font-size:1.15rem;margin:14px 0 10px;}
+  .service-card p{font-size:0.9rem;color:var(--sage-light);}
+
+  /* ---------- REVIEWS ---------- */
+  .reviews-section{background:var(--sage);color:var(--ivory);}
+  .reviews-section .section-head h2{color:var(--ivory);}
+  .reviews-section .section-head p{color:rgba(250,246,240,0.7);}
+  .review-row{
+    display:grid;grid-template-columns:repeat(3,1fr);gap:28px;
+  }
+  @media(max-width:900px){.review-row{grid-template-columns:1fr;}}
+  .review-card{
+    background:rgba(250,246,240,0.06);border:1px solid rgba(250,246,240,0.15);
+    padding:28px;border-radius:2px;
+  }
+  .review-card .stars{color:var(--gold);letter-spacing:2px;font-size:0.9rem;margin-bottom:14px;}
+  .review-card p.quote{font-size:0.96rem;margin-bottom:18px;color:rgba(250,246,240,0.92);}
+  .review-meta{display:flex;justify-content:space-between;font-size:0.8rem;opacity:0.65;}
+
+  /* ---------- LOCATION ---------- */
+  .loc-grid{
+    display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:start;
+  }
+  @media(max-width:900px){.loc-grid{grid-template-columns:1fr;}}
+  .info-list{margin-top:28px;}
+  .info-row{
+    display:flex;gap:18px;padding:18px 0;border-bottom:1px solid var(--line);
+  }
+  .info-row:first-child{padding-top:0;}
+  .info-label{width:110px;font-size:0.78rem;letter-spacing:0.08em;text-transform:uppercase;color:var(--gold);font-weight:600;flex-shrink:0;}
+  .info-value{font-size:0.96rem;color:var(--ink);}
+  .hours-table{font-size:0.92rem;}
+  .hours-table div{display:flex;justify-content:space-between;padding:4px 0;color:var(--sage-light);}
+  .hours-table div.today{color:var(--sage);font-weight:600;}
+
+  .map-frame{
+    border:1px solid var(--line);height:100%;min-height:380px;
+    background:var(--porcelain) url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100"><circle cx="50" cy="50" r="2" fill="%232E3B30" opacity="0.15"/></svg>');
+    display:flex;align-items:center;justify-content:center;flex-direction:column;gap:14px;
+    padding:40px;text-align:center;
+  }
+  .map-frame .pin{
+    width:46px;height:46px;border-radius:50% 50% 50% 0;background:var(--gold);
+    transform:rotate(-45deg);display:flex;align-items:center;justify-content:center;
+  }
+  .map-frame .pin span{transform:rotate(45deg);color:var(--ivory);font-size:1.1rem;}
+  .map-frame p{color:var(--sage-light);font-size:0.9rem;max-width:280px;}
+
+  /* ---------- BOOKING ---------- */
+  .book-grid{
+    display:grid;grid-template-columns:1.4fr 0.9fr;gap:48px;align-items:start;
+  }
+  @media(max-width:900px){.book-grid{grid-template-columns:1fr;}}
+  .book-form{
+    background:var(--ivory);border:1px solid var(--line);padding:36px;border-radius:2px;
+  }
+  .form-row{margin-bottom:20px;}
+  .form-row.two-col{display:grid;grid-template-columns:1fr 1fr;gap:20px;}
+  @media(max-width:480px){.form-row.two-col{grid-template-columns:1fr;}}
+  .book-form label{
+    display:block;font-size:0.78rem;letter-spacing:0.04em;text-transform:uppercase;
+    color:var(--sage-light);margin-bottom:8px;
+  }
+  .book-form input, .book-form select, .book-form textarea{
+    width:100%;border:1px solid var(--line);background:#fff;
+    padding:13px 14px;font-family:'Sora',sans-serif;font-size:0.95rem;color:var(--ink);
+    border-radius:2px;
+  }
+  .book-form input:focus, .book-form select:focus, .book-form textarea:focus{
+    outline:2px solid var(--gold);outline-offset:1px;
+  }
+  .book-form textarea{resize:vertical;}
+  .form-fineprint{font-size:0.78rem;color:var(--sage-light);margin-top:12px;text-align:center;}
+
+  .book-confirm{
+    background:var(--ivory);border:1px solid var(--line);padding:48px 36px;border-radius:2px;
+    text-align:center;
+  }
+  .confirm-mark{
+    width:54px;height:54px;border-radius:50%;background:var(--sage);color:var(--ivory);
+    display:flex;align-items:center;justify-content:center;margin:0 auto 18px;font-size:1.4rem;
+  }
+  .book-confirm p{color:var(--sage-light);}
+
+  .book-aside{
+    background:var(--porcelain);padding:32px;border-radius:2px;
+  }
+  .book-aside h3{font-size:1.05rem;margin-bottom:8px;}
+  .book-aside p{font-size:0.9rem;color:var(--sage-light);}
+  .aside-divider{height:1px;background:var(--line);margin:26px 0;}
+
+  /* ---------- CTA STRIP ---------- */
+  .cta-strip{
+    padding:80px 0;text-align:center;
+  }
+  .cta-strip h2{font-size:clamp(1.8rem,4vw,2.6rem);max-width:680px;margin:0 auto 28px;}
+
+  /* ---------- FOOTER ---------- */
+  footer{
+    border-top:1px solid var(--line);padding:48px 0 32px;
+  }
+  .footer-grid{
+    display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:24px;
+  }
+  .footer-brand{font-family:'Fraunces',serif;font-size:1.2rem;color:var(--sage);}
+  .footer-links{display:flex;gap:28px;font-size:0.85rem;color:var(--sage-light);}
+  .footer-bottom{
+    margin-top:32px;padding-top:24px;border-top:1px solid var(--line);
+    font-size:0.78rem;color:var(--sage-light);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <nav class="wrap">
+    <div class="brand">Dr. Anita Vijay <span>·</span> Aari Skin</div>
+    <div class="navlinks">
+      <a href="javascript:void(0)" data-scroll="about">About</a>
+      <a href="javascript:void(0)" data-scroll="services">Treatments</a>
+      <a href="javascript:void(0)" data-scroll="reviews">Reviews</a>
+      <a href="javascript:void(0)" data-scroll="visit">Visit</a>
+      <a href="javascript:void(0)" data-scroll="book">Book</a>
+    </div>
+    <a href="javascript:void(0)" data-scroll="book" class="nav-cta">Book Appointment</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="eyebrow">Malviya Nagar, Jaipur</div>
+      <h1>Skin care that reads<br><em>your</em> skin first.</h1>
+      <p class="lead">Dr. Anita Vijay treats acne, pigmentation, fungal infection and hair loss with a diagnosis-led approach — not a one-size-facial. 1,300+ patients across Jaipur trust the clinic for results you can see in the mirror, not just the report.</p>
+      <div class="hero-actions">
+        <a href="javascript:void(0)" data-scroll="book" class="btn-primary">Book a consultation</a>
+        <a href="javascript:void(0)" data-scroll="services" class="btn-secondary">View treatments</a>
+      </div>
+      <div class="hero-stats">
+        <div>
+          <div class="stat-num">4.8 ★</div>
+          <div class="stat-label">1,311 Google reviews</div>
+        </div>
+        <div>
+          <div class="stat-num">10+ yrs</div>
+          <div class="stat-label">Clinical practice</div>
+        </div>
+        <div>
+          <div class="stat-num">Open</div>
+          <div class="stat-label">Till 8 PM today</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="layers-wrap">
+      <svg class="layers-svg" viewBox="0 0 420 420" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Illustration of skin layers">
+        <circle cx="210" cy="210" r="190" stroke="#2E3B30" stroke-opacity="0.12"/>
+        <circle cx="210" cy="210" r="148" stroke="#2E3B30" stroke-opacity="0.18"/>
+        <circle cx="210" cy="210" r="106" stroke="#B8893F" stroke-opacity="0.5"/>
+        <circle cx="210" cy="210" r="64" fill="#F1DCCF"/>
+        <circle cx="210" cy="210" r="64" stroke="#2E3B30" stroke-opacity="0.25"/>
+        <circle cx="210" cy="210" r="20" fill="#2E3B30"/>
+        <g font-family="Sora" font-size="11" fill="#5B6E5C" letter-spacing="1">
+          <text x="210" y="34" text-anchor="middle">EPIDERMIS</text>
+          <text x="210" y="76" text-anchor="middle" fill="#B8893F">DERMIS</text>
+          <text x="210" y="118" text-anchor="middle">SUBCUTIS</text>
+        </g>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<div class="strip">
+  <div class="strip-track">
+    <span>Acne &amp; Scarring</span><span>Carbon Laser</span><span>Pigmentation</span><span>Chemical Peeling</span><span>Fungal Infection</span><span>Laser Hair Reduction</span><span>Hair Transplant</span><span>Skin Tag Removal</span>
+    <span>Acne &amp; Scarring</span><span>Carbon Laser</span><span>Pigmentation</span><span>Chemical Peeling</span><span>Fungal Infection</span><span>Laser Hair Reduction</span><span>Hair Transplant</span><span>Skin Tag Removal</span>
+  </div>
+</div>
+
+<section class="section" id="about">
+  <div class="wrap about-grid">
+    <div class="about-card">
+      <div class="rating">4.8 / 5</div>
+      <div class="stars">★★★★★</div>
+      <div class="sub">Based on 1,311 verified Google reviews</div>
+      <div class="badges">
+        <div class="badge">Women-owned</div>
+        <div class="badge">LGBTQ+ friendly</div>
+        <div class="badge">Walk-ins welcome</div>
+      </div>
+    </div>
+    <div class="about-text">
+      <p>Behind the practice is a simple idea: skin tells the truth before the patient does, so every visit starts with looking closely, not prescribing quickly.</p>
+      <p>Dr. Anita Vijay has built her Malviya Nagar clinic around that principle — pairing dermatologist-grade equipment with the kind of unhurried consultation that lets a treatment plan actually fit the person in the chair. It shows in what patients write back: careful explanations before any procedure, visible results within months, and a team that treats a first-time visitor the same as a regular.</p>
+      <p>The clinic's reputation spans the full range of dermatology — from acne and pigmentation correction to laser hair reduction and hair transplant — but the through-line in patient feedback is consistent: nice behaviour, proper equipment, real results.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="services" style="padding-top:0;">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Treatments, organised by what your skin is asking for.</h2>
+      <p>Eight of the clinic's most-requested procedures, drawn directly from what patients come in for.</p>
+    </div>
+    <div class="services-grid">
+      <div class="service-card">
+        <div class="service-num">01</div>
+        <h3>Acne &amp; Scar Treatment</h3>
+        <p>Targeted therapy for active breakouts and the marks they leave behind.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-num">02</div>
+        <h3>Laser Hair Reduction</h3>
+        <p>Long-term hair reduction calibrated to skin type and tone.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-num">03</div>
+        <h3>Carbon Laser Facial</h3>
+        <p>Deep-cleans pores and refines texture using carbon-assisted laser peeling.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-num">04</div>
+        <h3>Pigmentation Treatment</h3>
+        <p>Evens out tone and fades dark patches with a staged, monitored plan.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-num">05</div>
+        <h3>Chemical Peeling</h3>
+        <p>Resurfaces dull, uneven skin to reveal a brighter layer beneath.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-num">06</div>
+        <h3>Fungal Infection Care</h3>
+        <p>Diagnosis-first treatment for persistent fungal and skin infections.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-num">07</div>
+        <h3>Hair Transplant</h3>
+        <p>Natural-density restoration with scar-conscious technique.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-num">08</div>
+        <h3>Skin Tag &amp; Mole Removal</h3>
+        <p>Quick, precise removal with a clear explanation of the procedure upfront.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section reviews-section" id="reviews">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>What 1,311 patients are saying.</h2>
+      <p>A clinic's real menu is in its reviews. Here's a sample, in patients' own words.</p>
+    </div>
+    <div class="review-row">
+      <div class="review-card">
+        <div class="stars">★★★★★</div>
+        <p class="quote">Exceptional results and expert care over six months of treatment — the kind of consistency that's hard to find.</p>
+        <div class="review-meta"><span>Happy Customer</span><span>2 months ago</span></div>
+      </div>
+      <div class="review-card">
+        <div class="stars">★★★★★</div>
+        <p class="quote">Underwent a hair transplant here — natural-looking, dense growth with zero scarring, from consultation through recovery.</p>
+        <div class="review-meta"><span>Kartik Sharma</span><span>1 month ago</span></div>
+      </div>
+      <div class="review-card">
+        <div class="stars">★★★★★</div>
+        <p class="quote">Came in for a skin tag removal. The procedure was explained thoroughly and every concern was addressed before starting.</p>
+        <div class="review-meta"><span>Ishika Rajawat</span><span>3 months ago</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="visit">
+  <div class="wrap loc-grid">
+    <div>
+      <div class="section-head" style="margin-bottom:0;">
+        <h2>Visit the clinic.</h2>
+        <p>Easy to find off Sabji Mandi Road, opposite Government Girls School, near Satkar Shopping Centre.</p>
+      </div>
+      <div class="info-list">
+        <div class="info-row">
+          <div class="info-label">Address</div>
+          <div class="info-value">2/406, Main, Sabji Mandi Rd, Malviya Nagar, Jaipur, Rajasthan 302017</div>
+        </div>
+        <div class="info-row">
+          <div class="info-label">Phone</div>
+          <div class="info-value"><a href="tel:+916375977667">063759 77667</a></div>
+        </div>
+        <div class="info-row">
+          <div class="info-label">Book</div>
+          <div class="info-value"><a href="javascript:void(0)" data-scroll="book">Use the appointment form below</a></div>
+        </div>
+        <div class="info-row">
+          <div class="info-label">Hours</div>
+          <div class="info-value">
+            <div class="hours-table">
+              <div class="today"><span>Tuesday</span><span>Open · Closes 8 PM</span></div>
+              <div><span>Wed – Mon</span><span>Call to confirm full hours</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="map-frame">
+      <div class="pin"><span>♀</span></div>
+      <p>2/406, Sabji Mandi Rd, Malviya Nagar, Jaipur — VR29+4W</p>
+      <a href="https://www.google.com/maps/search/?api=1&query=2%2F406+Sabji+Mandi+Rd+Malviya+Nagar+Jaipur" class="btn-secondary" target="_blank" rel="noopener">Get directions</a>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="book">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Book your appointment.</h2>
+      <p>Tell us a little about what you need, and the clinic will confirm your slot by phone or WhatsApp.</p>
+    </div>
+
+    <div class="book-grid">
+      <form class="book-form" id="bookingForm">
+        <div class="form-row">
+          <label for="fname">Full name</label>
+          <input type="text" id="fname" name="fname" placeholder="Your name" required>
+        </div>
+        <div class="form-row two-col">
+          <div>
+            <label for="phone">Phone number</label>
+            <input type="tel" id="phone" name="phone" placeholder="98xxxxxxxx" required>
+          </div>
+          <div>
+            <label for="date">Preferred date</label>
+            <input type="date" id="date" name="date" required>
+          </div>
+        </div>
+        <div class="form-row two-col">
+          <div>
+            <label for="time">Preferred time</label>
+            <select id="time" name="time" required>
+              <option value="">Select a slot</option>
+              <option>10:00 AM – 12:00 PM</option>
+              <option>12:00 PM – 2:00 PM</option>
+              <option>4:00 PM – 6:00 PM</option>
+              <option>6:00 PM – 8:00 PM</option>
+            </select>
+          </div>
+          <div>
+            <label for="treatment">Treatment</label>
+            <select id="treatment" name="treatment" required>
+              <option value="">Select a treatment</option>
+              <option>Acne &amp; Scar Treatment</option>
+              <option>Laser Hair Reduction</option>
+              <option>Carbon Laser Facial</option>
+              <option>Pigmentation Treatment</option>
+              <option>Chemical Peeling</option>
+              <option>Fungal Infection Care</option>
+              <option>Hair Transplant</option>
+              <option>Skin Tag / Mole Removal</option>
+              <option>Not sure yet — general consultation</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-row">
+          <label for="notes">Anything the doctor should know? (optional)</label>
+          <textarea id="notes" name="notes" rows="3" placeholder="Concern, duration, allergies, etc."></textarea>
+        </div>
+        <button type="button" id="submitBtn" class="btn-primary" style="border:none;cursor:pointer;width:100%;">Send via WhatsApp</button>
+        <p class="form-fineprint">We'll confirm by phone/WhatsApp within a few hours during clinic hours.</p>
+      </form>
+
+      <div id="bookingConfirm" class="book-confirm" hidden>
+        <div class="confirm-mark">✓</div>
+        <h3>Your message is ready.</h3>
+        <p id="confirmText">Tap below to open WhatsApp with your details filled in — just hit send.</p>
+        <a id="waLinkBtn" href="#" target="_blank" rel="noopener" class="btn-primary" style="display:inline-block;margin-top:8px;">Open WhatsApp</a>
+        <br>
+        <button class="btn-secondary" id="bookAnother" style="margin-top:14px;">Book another appointment</button>
+      </div>
+
+      <div class="book-aside">
+        <h3>Prefer to call?</h3>
+        <p>The front desk is happy to book you in directly.</p>
+        <a href="tel:+916375977667" class="btn-secondary" style="margin-top:14px;display:inline-block;">063759 77667</a>
+        <div class="aside-divider"></div>
+        <h3>Walk-ins</h3>
+        <p>Walk-ins are welcome, though booking ahead means a shorter wait — especially evenings.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cta-strip">
+  <div class="wrap">
+    <h2>Your skin doesn't need guesswork. It needs a diagnosis.</h2>
+    <a href="javascript:void(0)" data-scroll="book" class="btn-primary">Book your visit</a>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">Dr. Anita Vijay — Aari Skin Clinic</div>
+      <div class="footer-links">
+        <a href="javascript:void(0)" data-scroll="about">About</a>
+        <a href="javascript:void(0)" data-scroll="services">Treatments</a>
+        <a href="javascript:void(0)" data-scroll="reviews">Reviews</a>
+        <a href="tel:+916375977667">Call</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Aari Skin Clinic, Malviya Nagar, Jaipur.</span>
+      <span>Women-owned · LGBTQ+ friendly</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Intercept in-page nav links so the preview sandbox doesn't
+  // treat them as external navigation.
+  document.querySelectorAll('[data-scroll]').forEach(function(link){
+    link.addEventListener('click', function(e){
+      e.preventDefault();
+      const id = link.getAttribute('data-scroll');
+      const target = document.getElementById(id);
+      if (target){
+        target.scrollIntoView({behavior:'smooth', block:'start'});
+      }
+    });
+  });
+
+  const form = document.getElementById('bookingForm');
+  const confirmBox = document.getElementById('bookingConfirm');
+  const confirmText = document.getElementById('confirmText');
+  const bookAnother = document.getElementById('bookAnother');
+  const submitBtn = document.getElementById('submitBtn');
+
+  submitBtn.addEventListener('click', function(e){
+    e.preventDefault();
+
+    if (!form.checkValidity()){
+      form.reportValidity();
+      return;
+    }
+
+    const name = document.getElementById('fname').value.trim();
+    const phone = document.getElementById('phone').value.trim();
+    const date = document.getElementById('date').value;
+    const time = document.getElementById('time').value;
+    const treatment = document.getElementById('treatment').value;
+    const notes = document.getElementById('notes').value.trim();
+
+    const clinicNumber = '916375977667'; // country code + number, no + or spaces
+
+    let message = `Hi, I'd like to book an appointment at Aari Skin Clinic.%0A%0A`;
+    message += `*Name:* ${name}%0A`;
+    message += `*Phone:* ${phone}%0A`;
+    message += `*Treatment:* ${treatment}%0A`;
+    message += `*Preferred date:* ${date}%0A`;
+    message += `*Preferred time:* ${time}%0A`;
+    if (notes){
+      message += `*Notes:* ${notes}%0A`;
+    }
+
+    const waLink = `https://wa.me/${clinicNumber}?text=${message}`;
+
+    document.getElementById('waLinkBtn').href = waLink;
+    confirmText.textContent = `Thanks, ${name} — tap below to open WhatsApp with your details filled in, then hit send.`;
+    form.hidden = true;
+    confirmBox.hidden = false;
+    confirmBox.scrollIntoView({behavior:'smooth', block:'center'});
+  });
+
+  bookAnother.addEventListener('click', function(){
+    form.reset();
+    form.hidden = false;
+    confirmBox.hidden = true;
+  });
+</script>
+
+</body>
+</html>
